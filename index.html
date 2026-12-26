@@ -1,27 +1,62 @@
-
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="evening">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jason | Cloud & Backend Engineer</title>
-    <meta name="description" content="Jason - Cloud Backend Engineer specializing in Java, Go, Kubernetes, and cloud infrastructure" />
-    <meta name="author" content="Jason" />
+    <title>Jason | Cloud, Kubernetes &amp; AI Infrastructure</title>
+    <meta
+      name="description"
+      content="Jason (@jazzshu) — Cloud, Kubernetes & AI Infrastructure Engineer in Basel, Switzerland. CNCF Kubestronaut (5/5) building resilient cloud-native platforms and local LLM tooling."
+    />
+    <meta name="author" content="Jason (@jazzshu)" />
+    <meta name="theme-color" content="#17151A" />
 
-    <meta property="og:title" content="Jason | Cloud & Backend Engineer" />
-    <meta property="og:description" content="Cloud Backend Engineer specializing in Java, Go, Kubernetes, and cloud infrastructure" />
+    <!-- OpenGraph -->
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+    <meta property="og:url" content="https://jazzshu.github.io/portfolio/" />
+    <meta property="og:title" content="Jason | Cloud, Kubernetes &amp; AI Infrastructure" />
+    <meta
+      property="og:description"
+      content="Cloud, Kubernetes & AI Infrastructure Engineer in Basel, Switzerland. CNCF Kubestronaut (5/5) building resilient cloud-native systems and local AI tooling."
+    />
+    <meta property="og:site_name" content="Jason — Portfolio" />
 
+    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@lovable_dev" />
-    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
-  </head>
+    <meta name="twitter:title" content="Jason | Cloud, Kubernetes &amp; AI Infrastructure" />
+    <meta
+      name="twitter:description"
+      content="Cloud, Kubernetes & AI Infrastructure Engineer in Basel, Switzerland. CNCF Kubestronaut (5/5) building resilient cloud-native systems and local AI tooling."
+    />
 
+    <link rel="icon" type="image/svg+xml" href="/portfolio/favicon.svg" />
+
+    <!-- Fonts: Fraunces (editorial serif), Plus Jakarta Sans (body), JetBrains Mono (terminal mono) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=JetBrains+Mono:ital,wght@0,400..600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('candlelit-theme');
+          var theme = stored === 'daylight' ? 'daylight' : 'evening';
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute('content', theme === 'daylight' ? '#F7F3EE' : '#17151A');
+          }
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'evening');
+        }
+      })();
+    </script>
+  </head>
   <body>
     <div id="root"></div>
-    <!-- IMPORTANT: DO NOT REMOVE THIS SCRIPT TAG OR THIS VERY COMMENT! -->
-    <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

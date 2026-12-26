@@ -1,120 +1,242 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* ==========================================================================
+   Candlelit Terminal — Design System
+   Default: Evening Lamp (:root / [data-theme="evening"])
+   Alternate: Cozy Daylight Study ([data-theme="daylight"])
+   ========================================================================== */
 
-@layer base {
-  :root {
-    --background: 222 47% 11%;
-    --foreground: 210 40% 98%;
-    --card: 222 47% 11%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222 47% 11%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 221.2 83.2% 53.3%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 186 100% 69%;
-    --accent-foreground: 0 0% 0%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --radius: 0.5rem;
+:root,
+[data-theme="evening"] {
+  --bg: #17151A;
+  --bg-subtle: #1C1920;
+  --surface: #211D25;
+  --card: #211D25;
+  --surface-hover: #29242F;
+  --surface-terminal: #131116;
+  --border: #322B38;
+  --border-strong: #463C4E;
+
+  --text: #F3EAE0;
+  --fg: #F3EAE0;
+  --text-secondary: #D4C8BC;
+  --muted: #B8A99A;
+
+  --accent: #E8A86C;
+  --accent-soft: rgba(232, 168, 108, 0.14);
+  --accent-glow: rgba(232, 168, 108, 0.24);
+  --terracotta: #D47A52;
+  --terracotta-soft: rgba(212, 122, 82, 0.15);
+  --sage: #8AB896;
+  --sage-soft: rgba(138, 184, 150, 0.15);
+
+  --shadow-card: 0 12px 32px -12px rgba(7, 5, 10, 0.65), 0 1px 0 0 rgba(243, 234, 224, 0.04) inset;
+  --shadow-glow: 0 0 40px -10px rgba(232, 168, 108, 0.22);
+  --grain-opacity: 0.035;
+
+  color-scheme: dark;
+}
+
+[data-theme="daylight"] {
+  --bg: #F7F3EE;
+  --bg-subtle: #F1EBE3;
+  --surface: #FFFDF9;
+  --card: #FFFDF9;
+  --surface-hover: #FAF5EE;
+  --surface-terminal: #231E26;
+  --border: #DFD5CA;
+  --border-strong: #C9BCB0;
+
+  --text: #27232A;
+  --fg: #27232A;
+  --text-secondary: #433B44;
+  --muted: #6B605C;
+
+  --accent: #B86B43;
+  --accent-soft: rgba(184, 107, 67, 0.12);
+  --accent-glow: rgba(184, 107, 67, 0.18);
+  --terracotta: #C25E3B;
+  --terracotta-soft: rgba(194, 94, 59, 0.12);
+  --sage: #4A7C59;
+  --sage-soft: rgba(74, 124, 89, 0.12);
+
+  --shadow-card: 0 10px 28px -14px rgba(39, 35, 42, 0.12), 0 1px 0 0 rgba(255, 255, 255, 0.8) inset;
+  --shadow-glow: 0 0 36px -12px rgba(184, 107, 67, 0.18);
+  --grain-opacity: 0.025;
+
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-surface-hover: var(--surface-hover);
+  --color-terminal: var(--surface-terminal);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-ink: var(--text);
+  --color-fg: var(--fg);
+  --color-ink-secondary: var(--text-secondary);
+  --color-muted: var(--muted);
+
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-soft: var(--terracotta-soft);
+  --color-sage: var(--sage);
+  --color-sage-soft: var(--sage-soft);
+
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* ==========================================================================
+   Base & Smooth Theme Transitions
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text);
+  transition:
+    background-color 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  border-color: var(--border);
+}
+
+.theme-transition,
+.theme-transition * {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+  transition-duration: 280ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::selection {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+/* ==========================================================================
+   Cozy Ambient Utilities (Lamp Glow, Paper Grain, Card Surface)
+   ========================================================================== */
+
+.ambient-lamp {
+  position: relative;
+}
+
+.ambient-lamp::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(620px 420px at 14% 8%, var(--accent-glow), transparent 72%),
+    radial-gradient(520px 380px at 88% 18%, var(--terracotta-soft), transparent 70%),
+    radial-gradient(540px 440px at 50% 96%, var(--sage-soft), transparent 72%);
+  opacity: 0.85;
+  transition: opacity 400ms ease;
+}
+
+.ambient-grain {
+  position: relative;
+}
+
+.ambient-grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+.cozy-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  transition:
+    background-color 240ms ease,
+    border-color 240ms ease,
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms ease;
+}
+
+.cozy-card:hover {
+  border-color: var(--border-strong);
+}
+
+.cozy-glow {
+  box-shadow: var(--shadow-glow);
+}
+
+.terminal-surface {
+  background-color: var(--surface-terminal);
+  color: #F3EAE0;
+  border: 1px solid var(--border);
+}
+
+@keyframes gentle-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
   }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 171.8 100% 68.0%;
-    --accent-foreground: 0 0% 0%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+  50% {
+    opacity: 0.6;
+    transform: scale(0.92);
   }
 }
 
-@layer base {
-  * {
-    @apply border-border;
+.animate-gentle-pulse {
+  animation: gentle-pulse 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-
-  body {
-    @apply bg-background text-foreground;
+  .animate-gentle-pulse {
+    animation: none;
   }
-}
-
-.section-heading {
-  @apply text-2xl md:text-3xl font-semibold text-navy-dark relative pb-2 mb-8;
-}
-
-.section-heading::after {
-  content: '';
-  @apply absolute bottom-0 left-0 w-24 h-1 bg-accent;
-}
-
-.highlight {
-  @apply text-accent font-mono font-normal;
-}
-
-.numbered-heading {
-  @apply flex items-center text-2xl font-semibold;
-}
-
-.numbered-heading::before {
-  @apply font-mono text-accent mr-2 text-xl font-normal;
-}
-
-.numbered-heading::after {
-  @apply h-px bg-slate ml-4 w-full max-w-[300px];
-  content: '';
-}
-
-.numbered-heading:nth-of-type(1)::before {
-  content: '01.';
-}
-
-.numbered-heading:nth-of-type(2)::before {
-  content: '02.';
-}
-
-.numbered-heading:nth-of-type(3)::before {
-  content: '03.';
-}
-
-.numbered-heading:nth-of-type(4)::before {
-  content: '04.';
-}
-
-.numbered-heading:nth-of-type(5)::before {
-  content: '05.';
-}
-
-.tech-tag {
-  @apply bg-navy-light text-white px-3 py-1 rounded text-sm mr-2 mb-2 inline-block;
 }
